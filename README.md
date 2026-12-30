@@ -20,7 +20,7 @@ hromadných ubytovacích zařízení po pandemii covidu-19. Jedna příběhová 
 | `prezentace/` | storytellingová prezentace a papírový návrh (domácí úkol) |
 | `vystupy/` | grafy exportované skriptem `export_grafu.py` |
 | `nahledy/` | snímky obrazovky všech tří záložek |
-| `requirements.txt` | verze knihoven (stejné jako ve workshopu MDIP_public + openpyxl) |
+| `requirements.txt` | verze knihoven (Dash, Plotly, pandas, openpyxl, Kaleido) |
 
 ## Záložky a grafy
 
@@ -62,7 +62,7 @@ PNG/PDF potřebují Kaleido a Chrome (pokud Chrome chybí: v terminálu `plotly_
 
 ## Technická řešení
 
-- **Záložky** jsou `dcc.Tabs` / `dcc.Tab` jako v závěrečném úkolu workshopu: obsah je přímo
+- **Záložky** jsou `dcc.Tabs` / `dcc.Tab`: obsah je přímo
   v záložce, přepínání nepotřebuje callback. Každá záložka má jeden callback pro všechny své výstupy.
 - **Společné filtry** stojí nad záložkami, protože příběh kdy → kde → odkud sleduje stále stejné
   území a rok; mapu C i ostatní grafy řídí jeden výběr roku.

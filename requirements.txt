@@ -1,4 +1,4 @@
-# Ověřeno na Pythonu 3.12 / 3.13. Stejné verze jako ve workshopu MDIP_public + openpyxl pro čtení XLSX;
+# Ověřeno na Pythonu 3.12 / 3.13. openpyxl pro čtení XLSX v priprava_dat.py;
 # kaleido jen pro export_grafu.py (PNG/PDF).
 plotly==7.1.0
 dash==4.4.1

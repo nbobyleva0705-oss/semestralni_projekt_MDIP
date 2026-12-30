@@ -966,6 +966,6 @@ def list_odkud(uzemi, cil):
     return hlavni, podtitul, graf_mustek(uzemi, ukazatel, cil), graf_trhy_kraju(ukazatel, cil, uzemi)
 
 
-# 7. Místní server (http://127.0.0.1:8050/); před spuštěním jiného příkladu použijte Stop.
+# 7. Místní server (http://127.0.0.1:8050/); před novým spuštěním použijte Stop.
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False)

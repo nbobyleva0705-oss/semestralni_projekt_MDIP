@@ -1,7 +1,7 @@
 """Export grafů dashboardu do PNG a PDF pro storytellingovou prezentaci.
 
 Cíl: stejné grafy jako v dashboardu uložit jako obrázky do složky vystupy/.
-Postup jako v Plotly09 (workshop MDIP): fig.write_image(...). PNG/PDF vyžadují Kaleido a Chrome
+Export přes fig.write_image(...). PNG/PDF vyžadují Kaleido a Chrome
 (Kaleido 1.x si Chrome umí stáhnout sám: příkazem plotly_get_chrome v terminálu).
 Spuštění: Run v PyCharmu (dashboard při tom nemusí běžet).
 Ověření: ve složce vystupy/ vzniknou soubory A_index_Cesko_2025.png … F_trhy_kraju_2025.png.
