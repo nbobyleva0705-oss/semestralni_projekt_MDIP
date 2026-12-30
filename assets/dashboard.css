@@ -29,26 +29,35 @@ body { margin: 0; background: #f4f4f1; }
 .info-obsah p { color: #0b0b0b; font-size: 14px; margin: 0 0 8px; }
 .info-obsah .drobne { color: #52514e; font-size: 12px; font-style: italic; margin: 0; }
 
-/* Pruh se záložkami a filtry */
-.ovladani {
-  background: #fcfcfb; border-radius: 12px; padding: 6px 12px;
+/* Pruh se záložkami (dcc.Tabs) a filtry.
+   Dash z dcc.Tabs vytvoří: .zalozky-obal (celé záložky) > .zalozky (pruh se záložkami)
+   + .obsah-zalozky (obsah vybrané záložky). Filtry (.filtry) leží v kódu před záložkami;
+   zápornou spodní mezí je posuneme do pravé části pruhu, takže vše je na jednom řádku. */
+:root { --vyska-pruhu: 62px; }
+.filtry {
+  align-self: flex-end; position: relative; z-index: 2;
+  height: var(--vyska-pruhu); margin-bottom: calc(-1 * var(--vyska-pruhu) - 8px);
+  padding: 0 12px 6px; box-sizing: border-box;
   display: flex; align-items: flex-end; gap: 16px;
 }
-.zalozky { flex: 0 0 auto; display: flex; gap: 4px; align-self: stretch; align-items: stretch; }
-.zalozky label {
-  display: flex; align-items: center; padding: 0 60px; border-radius: 8px 8px 0 0;
-  font-size: 23px; font-weight: 700; color: #52514e; background: #ebebe7; cursor: pointer;
-  border-top: 4px solid transparent; margin: 0 !important;
+.zalozky-obal { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.zalozky-obal .zalozky {
+  flex: 0 0 auto; height: var(--vyska-pruhu); box-sizing: border-box;
+  background: #fcfcfb; border-radius: 12px; padding: 6px 440px 0 12px;
+  display: flex; gap: 4px; align-items: stretch; border: 0;
 }
-.zalozky input { display: none; }
-.zalozky label:has(input:checked) { color: #0b0b0b; background: #fcfcfb; border-top-color: #34443a; }
+.zalozky-obal .zalozka {
+  flex: 0 0 auto; width: auto !important; display: flex; align-items: center;
+  padding: 0 60px; border-radius: 8px 8px 0 0; border: none !important; border-top: 4px solid transparent !important;
+  font-size: 23px; font-weight: 700; color: #52514e; background: #ebebe7; cursor: pointer;
+}
+.zalozky-obal .zalozka--vybrana { color: #0b0b0b; background: #fcfcfb; border-top-color: #34443a !important; }
+.obsah-zalozky { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .vyber { flex: 0 0 auto; }
-/* Filtry k pravému okraji pruhu */
-.zalozky + .vyber { margin-left: auto; }
 .vyber-nazev { display: block; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
 
 /* Panel záložky: zabere zbytek výšky */
-.panel { flex: 1 1 auto; min-height: 0; flex-direction: column; gap: 8px; }
+.panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .akcni-nadpis { font-size: 22px; margin: 2px 2px 0; }
 .akcni-podtitul { font-size: 13px; color: #52514e; margin: 2px 2px 0; }
 
@@ -73,11 +82,14 @@ body { margin: 0; background: #f4f4f1; }
 /* Úzká obrazovka (telefon, úzké okno): bloky pod sebou, stránka se posouvá */
 @media (max-width: 1000px) {
   .stranka { height: auto; }
-  .ovladani, .radek-kpi, .radek-grafu, .hlavicka { flex-wrap: wrap; }
+  .radek-kpi, .radek-grafu, .hlavicka { flex-wrap: wrap; }
+  .filtry { align-self: stretch; height: auto; margin-bottom: 0; flex-wrap: wrap;
+            background: #fcfcfb; border-radius: 12px; padding: 6px 12px; }
+  .zalozky-obal .zalozky { padding-right: 12px; height: 52px; }
+  .zalozky-obal .zalozka { flex: 1 1 0; justify-content: center; padding: 0 8px; font-size: 18px; }
   .radek-grafu { flex-direction: column; }
   .karta { flex: 0 0 auto !important; height: 440px; }
 
-  .zalozky { flex-basis: 100%; }
 }
 
 /* Kompaktní posuvník roku pod mapou C */
