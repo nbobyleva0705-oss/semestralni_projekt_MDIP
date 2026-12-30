@@ -8,23 +8,78 @@ hromadných ubytovacích zařízení po pandemii covidu-19. Jedna příběhová 
 **kdy → kde → odkud** a jedna srovnávací základna: **rok 2019 proti zvolenému roku**
 (výchozí poslední úplný rok 2025).
 
+## Struktura projektu
+
+| Složka / soubor | Obsah |
+| --- | --- |
+| `app.py` | dashboard (Dash): data → grafy → layout se záložkami → callbacky → server |
+| `priprava_dat.py` | spojení dvou exportů ČSÚ do jednoho CSV (stačí spustit jednou) |
+| `export_grafu.py` | uloží grafy dashboardu jako PNG a PDF do `vystupy/` (pro prezentaci) |
+| `assets/dashboard.css` | vzhled dashboardu (Dash načítá složku `assets` automaticky) |
+| `data/` | hotová data pro dashboard, hranice krajů, popis dat `POPIS_DAT.md`, zdroje ČSÚ v `data/zdroje/` |
+| `prezentace/` | storytellingová prezentace a papírový návrh (domácí úkol) |
+| `vystupy/` | grafy exportované skriptem `export_grafu.py` |
+| `nahledy/` | snímky obrazovky všech tří záložek |
+| `requirements.txt` | verze knihoven (stejné jako ve workshopu MDIP_public + openpyxl) |
+
+## Záložky a grafy
+
 | Záložka | Akční nadpis (výchozí stav) | Grafy |
 | --- | --- | --- |
-| Kdy | Rekord táhnou domácí hosté | 4 KPI v % roku 2019, A roční index 2019 = 100, B sezónnost (tis. hostů v měsíci) |
-| Kde | Domácí hosté rostou téměř všude, zahraniční ne | C kartogram podílu cizinců 2019 (5 tříd), D činky krajů, E kraj × rok |
-| Odkud | Zahraniční hosté se vrátili, ale jiní | F změna podle zemí, H tabulka krajů |
+| Kdy | Rekord táhnou domácí hosté | 4 KPI v % roku 2019; **A** roční index 2019 = 100; **B** sezónnost (tis. hostů v měsíci) |
+| Kde | Domácí hosté rostou téměř všude, zahraniční ne | **C** kartogram: kdo v kraji převažuje (posuvník roku); **D** kraje v % roku 2019 + rok návratu na úroveň 2019 |
+| Odkud | Zahraniční hosté se vrátili, ale jiní | **E** změna počtu hostů podle zemí; **F** hlavní trhy v krajích (teplotní mapa) |
 
-Nadpisy záložek se počítají z dat a mění se s filtry (území, rok srovnání s 2019).
+Filtry **Území** a **Rok srovnání s 2019** platí pro všechny záložky (na záložce Kde vybrané území
+zvýrazní kraj na mapě a v grafu D). Akční nadpisy se počítají z dat a mění se s filtry.
 
 ## Spuštění
 
 1. Otevřít složku projektu v PyCharmu, Python 3.12, vlastní virtuální prostředí.
-2. `python -m pip install -r requirements.txt`
-3. Run na `app.py`, potom http://127.0.0.1:8051
+2. V terminálu PyCharmu: `python -m pip install -r requirements.txt`
+3. Run na `app.py`, potom v prohlížeči http://127.0.0.1:8050/
+4. Po změně kódu: Stop, Run a obnovení stránky.
+
+Export obrázků pro prezentaci: Run na `export_grafu.py` → soubory ve `vystupy/`.
+PNG/PDF potřebují Kaleido a Chrome (pokud Chrome chybí: v terminálu `plotly_get_chrome`).
+
+## Kontrolní scénáře
+
+| Akce | Očekávaný výsledek |
+| --- | --- |
+| Výchozí stav (Česko, 2025), záložka Kdy | nadpis „Rekord táhnou domácí hosté“; KPI 107,0 % / 113,8 % / 100,1 %; rok 2026* 109,0 % |
+| Území Hlavní město Praha, 2025, Kdy | domácí 127,0 % (+334 tis.), zahraniční 98,5 % (−103 tis.) |
+| Pardubický kraj, 2025, Kdy | „Rekord táhnou domácí hosté“ – domácích přibylo +59 tis., zahraničních jen +22 tis. (v procentech je to naopak) |
+| Rok srovnání 2020, Kde | „V roce 2020 se žádný kraj nevrátil na úroveň 2019“ |
+| Výchozí stav, Kde | domácí nad úrovní 2019 ve 13 ze 14 krajů, zahraniční v 11 ze 14 |
+| Výchozí stav, Odkud | „Zahraniční hosté se vrátili (+0,1 %), ale jiní“; nejvíc ubylo Rusko a Čína (−925 tis.) |
+| Území Praha na záložce Odkud, pak přepnout na Kdy | výběr zůstane (filtry jsou společné) |
+| Posuvník mapy na 2012 | mapa C ukáže rok 2012, ostatní grafy se nezmění |
+| Data (`priprava_dat.py`) | součet 14 krajů = Česko; rok 2025 je v obou zdrojích stejný |
+
+## Technická řešení
+
+- **Záložky** jsou `dcc.Tabs` / `dcc.Tab` jako v závěrečném úkolu workshopu: obsah je přímo
+  v záložce, přepínání nepotřebuje callback. Každá záložka má jeden callback pro všechny své výstupy.
+- **Společné filtry** stojí nad záložkami, protože příběh kdy → kde → odkud sleduje stále stejné
+  území a rok. Mapa C má navíc vlastní posuvník roku.
+- **Roční součty** se spočítají jednou při startu, callbacky jen vybírají hotová čísla
+  (odezva do 0,3 s).
+- **Mapa** je kreslená jako vyplněné mnohoúhelníky (`go.Scatter`, `fill="toself"`), takže nepotřebuje
+  internet ani mapové podklady.
+- **Akční nadpisy** se počítají z dat. Kdo růst „táhne“, se určuje podle přírůstku v počtu hostů,
+  ne v procentech.
+- **Neúplný rok 2026** (leden–srpen) je jen kroužek a srovnává se se stejným obdobím roku 2019.
+- **Chybějící údaje** se nedoplňují nulou; neplatný výběr ukáže prázdný graf s vysvětlením.
+- **Vzhled** je ve stylech `assets/dashboard.css` (třídy `className`), ne ve slovnících v Pythonu:
+  celý dashboard se tak vejde na jednu obrazovku a má i úpravu pro telefon.
+- Barvy: jedna barva = jeden význam (modrá = rezidenti, oranžová = nerezidenti,
+  šalvějová = všichni hosté / ovládání, šedá = kontext a pokles).
 
 ## Data
 
 `data/HUZ_podle_zemi_2012-2026_spojeno.csv` (výstup `priprava_dat.py` ze zdrojů ČSÚ
-v `data/zdroje`) a `data/kraje_CR.geojson` (hranice krajů).
+v `data/zdroje`) a `data/kraje_CR.geojson` (hranice krajů). Podrobný popis sloupců:
+[`data/POPIS_DAT.md`](data/POPIS_DAT.md).
 Jen hromadná ubytovací zařízení; 2025–2026 předběžná data; chybějící kombinace země × kraj
 nedoplňujeme nulou.
