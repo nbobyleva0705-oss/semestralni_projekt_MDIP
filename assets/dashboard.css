@@ -2,6 +2,9 @@
    Dash tento soubor načte sám, protože leží ve složce assets. */
 
 body { margin: 0; background: #f4f4f1; }
+/* Skrytý vstup rozbalovacího seznamu (Dash 4) je širší než úzký výběr roku
+   a u pravého okraje dělal vodorovný posuvník. */
+.dash-dropdown-focus-target { max-width: 100%; }
 
 .stranka {
   font-family: Arial, sans-serif; color: #0b0b0b; background: #f4f4f1;
@@ -19,8 +22,9 @@ body { margin: 0; background: #f4f4f1; }
 .hlavicka p { font-size: 12px; margin: 2px 0 0; color: #d8e0d8; }
 
 /* ⓘ O dashboardu: rozbalí se přes obsah, nic neposune */
-.info summary { cursor: pointer; font-size: 14px; color: #eef2ee; list-style: none; white-space: nowrap; }
-.info summary::-webkit-details-marker { display: none; }
+.info-tlacitko { cursor: pointer; font: inherit; font-size: 14px; color: #eef2ee; white-space: nowrap;
+                 background: none; border: none; padding: 4px 0; }
+.info-tlacitko:hover, .info-tlacitko:focus-visible { text-decoration: underline; }
 .info-obsah {
   position: absolute; right: 12px; top: 58px; z-index: 50; width: min(560px, 90vw);
   background: #fcfcfb; color: #0b0b0b; border-radius: 10px; padding: 14px 18px;
@@ -92,5 +96,3 @@ body { margin: 0; background: #f4f4f1; }
 
 }
 
-/* Kompaktní posuvník roku pod mapou C */
-.posuvnik { padding: 0 14px 6px; flex: 0 0 auto; font-size: 11px; }

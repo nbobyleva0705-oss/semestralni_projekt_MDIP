@@ -27,11 +27,13 @@ hromadných ubytovacích zařízení po pandemii covidu-19. Jedna příběhová 
 | Záložka | Akční nadpis (výchozí stav) | Grafy |
 | --- | --- | --- |
 | Kdy | Rekord táhnou domácí hosté | 4 KPI v % roku 2019; **A** roční index 2019 = 100; **B** sezónnost (tis. hostů v měsíci) |
-| Kde | Domácí hosté rostou téměř všude, zahraniční ne | **C** kartogram: kdo v kraji převažuje (posuvník roku); **D** kraje v % roku 2019 + rok návratu na úroveň 2019 |
+| Kde | Domácí hosté rostou téměř všude, zahraniční ne | **C** kartogram: kdo v kraji převažuje (ve zvoleném roce); **D** kraje v % roku 2019 + rok návratu na úroveň 2019 |
 | Odkud | Zahraniční hosté se vrátili, ale jiní | **E** změna počtu hostů podle zemí; **F** hlavní trhy v krajích (teplotní mapa) |
 
 Filtry **Území** a **Rok srovnání s 2019** platí pro všechny záložky (na záložce Kde vybrané území
-zvýrazní kraj na mapě a v grafu D). Akční nadpisy se počítají z dat a mění se s filtry.
+zvýrazní kraj na mapě a v grafu D). Rok lze vybrat 2012–2025: po roce 2019 grafy ukazují návrat
+po covidu, roky před ním růst do roku 2019 a rok 2019 je základna (100 %), takže grafy E a F
+místo srovnání vyzvou k výběru jiného roku. Akční nadpisy se počítají z dat a mění se s filtry.
 
 ## Spuštění
 
@@ -54,7 +56,8 @@ PNG/PDF potřebují Kaleido a Chrome (pokud Chrome chybí: v terminálu `plotly_
 | Výchozí stav, Kde | domácí nad úrovní 2019 ve 13 ze 14 krajů, zahraniční v 11 ze 14 |
 | Výchozí stav, Odkud | „Zahraniční hosté se vrátili (+0,1 %), ale jiní“; nejvíc ubylo Rusko a Čína (−925 tis.) |
 | Území Praha na záložce Odkud, pak přepnout na Kdy | výběr zůstane (filtry jsou společné) |
-| Posuvník mapy na 2012 | mapa C ukáže rok 2012, ostatní grafy se nezmění |
+| Rok srovnání 2012, Kde | mapa C za rok 2012; „V roce 2012 měla většina krajů méně hostů než v roce 2019“ |
+| Rok srovnání 2019, Odkud | „Rok 2019 je srovnávací základna (100 %)“; grafy E a F vyzvou k výběru jiného roku |
 | Data (`priprava_dat.py`) | součet 14 krajů = Česko; rok 2025 je v obou zdrojích stejný |
 
 ## Technická řešení
@@ -62,7 +65,7 @@ PNG/PDF potřebují Kaleido a Chrome (pokud Chrome chybí: v terminálu `plotly_
 - **Záložky** jsou `dcc.Tabs` / `dcc.Tab` jako v závěrečném úkolu workshopu: obsah je přímo
   v záložce, přepínání nepotřebuje callback. Každá záložka má jeden callback pro všechny své výstupy.
 - **Společné filtry** stojí nad záložkami, protože příběh kdy → kde → odkud sleduje stále stejné
-  území a rok. Mapa C má navíc vlastní posuvník roku.
+  území a rok; mapu C i ostatní grafy řídí jeden výběr roku.
 - **Roční součty** se spočítají jednou při startu, callbacky jen vybírají hotová čísla
   (odezva do 0,3 s).
 - **Mapa** je kreslená jako vyplněné mnohoúhelníky (`go.Scatter`, `fill="toself"`), takže nepotřebuje
