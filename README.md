@@ -21,6 +21,7 @@ hromadných ubytovacích zařízení po pandemii covidu-19. Jedna příběhová 
 | `odevzdani/` | soubory k odevzdání ve dvou verzích: `kontrola_kodu/` a `graficka_kontrola/` (prezentace, kód, dokumentace ke kódu, snímky obrazovky s popisy) |
 | `vystupy/` | grafy exportované skriptem `export_grafu.py` |
 | `nahledy/` | snímky obrazovky všech tří záložek |
+| `tests/` | automatické testy (`test_dashboard.py`) a kontrola rozvržení v různých velikostech okna (`kontrola_rozvrzeni.py`) |
 | `requirements.txt` | verze knihoven (Dash, Plotly, pandas, openpyxl, Kaleido) |
 
 ## Záložky a grafy
@@ -45,6 +46,15 @@ místo srovnání vyzvou k výběru jiného roku. Akční nadpisy se počítají
 
 Export obrázků pro prezentaci: Run na `export_grafu.py` → soubory ve `vystupy/`.
 PNG/PDF potřebují Kaleido a Chrome (pokud Chrome chybí: v terminálu `plotly_get_chrome`).
+
+## Testy
+
+Z kořenové složky projektu: `python -m unittest discover tests -v` (17 testů, asi 1–2 minuty, jen standardní
+knihovna). Ověřují data (součet krajů = Česko, rezidenti + nerezidenti = celkem, chybějící hodnoty nejsou nuly),
+kontrolní hodnoty z prezentace, akční nadpisy a všech 630 kombinací filtrů (15 území × 14 roků × 3 záložky).
+
+Volitelná kontrola rozvržení (potřebuje `pip install playwright` a `python -m playwright install chromium`):
+v jednom terminálu `python app.py`, ve druhém `python tests/kontrola_rozvrzeni.py`.
 
 ## Kontrolní scénáře
 
