@@ -18,6 +18,7 @@ hromadných ubytovacích zařízení po pandemii covidu-19. Jedna příběhová 
 | `assets/dashboard.css` | vzhled dashboardu (Dash načítá složku `assets` automaticky) |
 | `data/` | hotová data pro dashboard, hranice krajů, popis dat `POPIS_DAT.md`, zdroje ČSÚ v `data/zdroje/` |
 | `prezentace/` | storytellingová prezentace a papírový návrh (domácí úkol) |
+| `odevzdani/` | soubory k odevzdání ve dvou verzích: `kontrola_kodu/` a `graficka_kontrola/` (prezentace, kód, dokumentace ke kódu, snímky obrazovky s popisy) |
 | `vystupy/` | grafy exportované skriptem `export_grafu.py` |
 | `nahledy/` | snímky obrazovky všech tří záložek |
 | `requirements.txt` | verze knihoven (Dash, Plotly, pandas, openpyxl, Kaleido) |
