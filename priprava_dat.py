@@ -99,6 +99,7 @@ def over_shodu_2025(vdb, datastat):
 
 
 def priprav():
+    """Načte oba zdroje ČSÚ, ověří je, spojí do jedné tabulky a uloží CSV do složky data/."""
     vdb = nacti_vdb()
     datastat = nacti_datastat()
     over_shodu_2025(vdb, datastat)

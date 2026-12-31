@@ -18,6 +18,7 @@ U = dashboard.UKAZATEL
 
 
 def grafy():
+    """Slovník název souboru → graf (go.Figure) pro Česko a rok CIL; mapa C také za rok 2019."""
     tab = dashboard.kraje_tabulka(U, CIL)
     return {
         f"A_index_Cesko_{CIL}": dashboard.graf_index(UZEMI, U, CIL),
@@ -32,6 +33,7 @@ def grafy():
 
 
 def uloz_vystupy():
+    """Uloží každý graf z grafy() jako PNG (2× rozlišení) a PDF do složky vystupy/."""
     SLOZKA.mkdir(exist_ok=True)
     for nazev, fig in grafy().items():
         # Pevná velikost: v dashboardu se graf přizpůsobuje kartě, obrázek potřebuje rozměr.
