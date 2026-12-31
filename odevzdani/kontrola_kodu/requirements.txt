@@ -1,0 +1,8 @@
+# Ověřeno na Pythonu 3.12 / 3.13. openpyxl pro čtení XLSX v priprava_dat.py;
+# kaleido jen pro export_grafu.py (PNG/PDF).
+plotly==7.1.0
+dash==4.4.1
+kaleido==1.5.0
+pandas==2.2.3
+numpy==2.3.5
+openpyxl==3.1.5

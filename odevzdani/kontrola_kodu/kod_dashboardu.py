@@ -9,7 +9,7 @@ Data: ČSÚ 020063 + DataStat CRU02MT2, leden 2012 – srpen 2026 (viz priprava_
 Spuštění: Run v PyCharmu, potom http://127.0.0.1:8050/
 Po změně kódu: Stop, Run a obnovení stránky.
 Mapa souboru: 1. data, 2. pomocné funkce a vzhled, 3. výpočty, 4. grafy, 5. layout,
-6. callbacky (jeden na záložku + mapa), 7. server.
+6. callbacky (jeden na záložku + okno „O dashboardu“), 7. server.
 
 Ověření (kontrolní scénáře, výchozí stav Česko + 2025):
 - Kdy: nadpis „Rekord táhnou domácí hosté“; KPI 107,0 % / 113,8 % / 100,1 %.

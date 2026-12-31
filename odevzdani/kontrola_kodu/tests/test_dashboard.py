@@ -1,6 +1,6 @@
 """Automatické testy dashboardu: data, výpočty, grafy a všechny kombinace filtrů.
 
-Spuštění z kořenové složky projektu (tam, kde je app.py):
+Spuštění ze složky, kde je app.py (nebo kod_dashboardu.py):
     python -m unittest discover tests -v
 Testy používají jen standardní knihovnu (unittest); server se při nich nespouští.
 """
@@ -12,7 +12,11 @@ from pathlib import Path
 import plotly.graph_objects as go
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import app as A  # noqa: E402  (cesta k app.py se musí doplnit před importem)
+# V repozitáři se aplikace jmenuje app.py, ve složce k odevzdání kod_dashboardu.py (stejný kód).
+try:
+    import app as A  # noqa: E402  (cesta k aplikaci se musí doplnit před importem)
+except ModuleNotFoundError:
+    import kod_dashboardu as A  # noqa: E402
 
 U = A.UKAZATEL
 UZEMI = ["Česko"] + A.KRAJE
